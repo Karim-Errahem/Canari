@@ -1,0 +1,660 @@
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Crimson+Text:wght@400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: block;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #2C1810 0%, #1A0F0A 100%);
+    padding: 20px;
+}
+
+.menu-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    padding: 40px 30px;
+    
+    
+    background: linear-gradient(135deg, #F5F5DC 0%, #F0E68C 30%, #E8D4A8 60%, #DEB887 100%);
+    background-blend-mode: normal;
+    box-shadow: 
+        0 15px 50px rgba(0, 0, 0, 0.5),
+        inset 0 0 30px rgba(139, 69, 19, 0.08),
+        0 0 0 2px rgba(139, 69, 19, 0.1);
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.menu-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.02) 2px, rgba(0,0,0,0.02) 4px),
+        repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,0.02) 2px, rgba(0,0,0,0.02) 4px),
+        url('background.png') repeat;
+    opacity: 0.3;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+}
+
+.menu-container h1 {
+    font-family: "IM Fell English SC", serif;
+    font-size: 5rem;
+    text-align: center;
+    color: #1A0F0A;
+    margin-bottom: 10px;
+    text-shadow: 
+        0 4px 0 rgba(44, 24, 16, 0.2),
+        0 6px 15px rgba(0, 0, 0, 0.15),
+        2px 2px 0 rgba(255, 255, 255, 0.2);
+    letter-spacing: 8px;
+    font-weight: 400;
+}
+
+.menu-container h2 {
+    font-family: "Crimson Text", serif;
+    font-size: 2.5rem;
+    text-align: center;
+    color: #3B2F2F;
+    margin-bottom: 20px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.wanted-poster {
+    background: linear-gradient(135deg, #F5F5DC 0%, #F0E68C 50%, #E8D4A8 100%);
+    color: #2C1810;
+    font-family: "IM Fell English SC", serif;
+    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    position: relative;
+    padding: 35px;
+    gap: 20px;
+    width: 42dvw;
+    min-width: 620px;
+    height: 100dvh;
+    border: 4px solid #8B4513;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.4),
+        inset 0 0 50px rgba(139, 69, 19, 0.1),
+        0 0 0 1px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.wanted-poster:hover {
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: 
+        0 25px 80px rgba(0, 0, 0, 0.5),
+        inset 0 0 50px rgba(139, 69, 19, 0.15),
+        0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.wanted-poster::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px),
+        repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.wanted__title {
+    height: 20dvh;
+    width: 100%;
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+.wanted__title>h1 {
+    font-size: 8.5rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    transform: translateY(10%) scaleY(1.6);
+    text-shadow: 
+        0 6px 0 rgba(44, 24, 16, 0.3),
+        0 8px 20px rgba(0, 0, 0, 0.2);
+    letter-spacing: 12px;
+    color: #1A0F0A;
+}
+
+.wanted__profile {
+    position: relative;
+    width: 100%;
+    height: 80dvh;
+    padding-inline: 35px;
+    display: grid;
+    grid-template-rows: 80% 20%;
+}
+
+.wanted__identity-info {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-rows: 70% 10% 20%;
+    grid-row: 1;
+}
+
+.wanted__img {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 3px solid #5D4037;
+    background: #1A0F0A;
+    box-shadow: 
+        inset 0 0 20px rgba(0, 0, 0, 0.3),
+        0 5px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.wanted__img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 0%, rgba(0,0,0,0.1) 100%);
+    pointer-events: none;
+}
+
+.wanted__img>img {
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    filter: sepia(0.15) contrast(1.1);
+    transition: filter 0.3s ease;
+}
+
+.wanted-poster:hover .wanted__img>img {
+    filter: sepia(0.05) contrast(1.15);
+}
+
+.wanted__subtitle {
+    width: 100%;
+    display: grid;
+    place-items: center;
+    margin-top: 8px;
+}
+
+.wanted__subtitle>p {
+    font-size: 2.2rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    letter-spacing: 10px;
+    color: #3B2F2F;
+    font-family: "Crimson Text", serif;
+}
+
+.wanted__name {
+    width: 100%;
+    display: grid;
+    place-items: center;
+}
+
+.wanted__name>h2 {
+    font-size: 2.2rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    white-space: nowrap;
+    word-spacing: 10px;
+    transform: translateY(10%) scaleY(2.2) scaleX(1.15);
+    text-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+    letter-spacing: 2px;
+    color: #1A0F0A;
+}
+
+.wanted__bounty-info {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-rows: 50% 30%;
+}
+
+.wanted__bounty-amount {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+}
+
+.wanted__bounty-amount>p {
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    transform: translateY(10%) scaleY(1.6) scaleX(1.6);
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    letter-spacing: 6px;
+    color: #8B4513;
+}
+
+.wanted__footer {
+    display: grid;
+    grid-template-columns: 75% 20%;
+    width: 100%;
+    height: 100%;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: start;
+}
+
+.wanted__desc {
+    height: 100%;
+    width: 100%;
+    text-align: justify;
+}
+
+.wanted__desc>p {
+    font-family: "Crimson Text", serif;
+    text-align: justify;
+    font-size: 0.55rem;
+    margin-block: 18px;
+    line-height: 1.6;
+    color: #3B2F2F;
+    font-weight: 400;
+}
+
+.marine {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #C9A872 0%, #B8935A 100%);
+    border: 2px solid #8B4513;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+    padding: 5px;
+}
+
+.marine>h3 {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    transform: scaleY(3.2) scaleX(1.25);
+    letter-spacing: 3px;
+    color: #1A0F0A;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+/* Responsive Media Queries - Améliorées */
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .wanted-poster {
+        width: 95vw;
+        min-width: 300px;
+        padding: 20px;
+        gap: 12px;
+        height: auto;
+        min-height: 100dvh;
+        border-width: 3px;
+    }
+    
+    .wanted__title > h1 {
+        font-size: 3rem;
+        transform: translateY(0) scaleY(1.2);
+        letter-spacing: 6px;
+    }
+    
+    .wanted__subtitle > p {
+        font-size: 1.4rem;
+        letter-spacing: 4px;
+    }
+    
+    .wanted__name > h2 {
+        font-size: 1.4rem;
+        transform: translateY(0) scaleY(1.4) scaleX(1.05);
+    }
+    
+    .wanted__bounty-amount > p {
+        font-size: 1.1rem;
+        transform: translateY(0) scaleY(1.1) scaleX(1.1);
+        letter-spacing: 3px;
+    }
+    
+    .wanted__desc > p {
+        font-size: 0.75rem;
+        line-height: 1.5;
+    }
+    
+    .marine > h3 {
+        font-size: 0.8rem;
+        transform: scaleY(2) scaleX(1.1);
+        letter-spacing: 2px;
+    }
+    
+    .wanted__footer {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .marine {
+        order: -1;
+        padding: 8px;
+    }
+    
+    .wanted__profile {
+        padding-inline: 15px;
+        grid-template-rows: 70% 30%;
+    }
+    
+    .wanted__identity-info {
+        grid-template-rows: 60% 15% 25%;
+    }
+    
+    .wanted__bounty-info {
+        grid-template-rows: 60% 40%;
+    }
+    
+    .menu-container {
+        padding: 20px 15px;
+        gap: 20px;
+        border-width: 15px;
+       
+    }
+    
+    .menu-container h1 {
+        font-size: 2.5rem;
+        letter-spacing: 4px;
+    }
+
+    .menu-container h2 {
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+    }
+
+    .wanted__img {
+        border-width: 2px;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .wanted-poster {
+        width: 90vw;
+        min-width: 340px;
+        padding: 22px;
+        gap: 14px;
+        height: auto;
+        min-height: 95dvh;
+    }
+    
+    .wanted__title > h1 {
+        font-size: 3.5rem;
+        transform: translateY(2%) scaleY(1.3);
+        letter-spacing: 7px;
+    }
+    
+    .wanted__subtitle > p {
+        font-size: 1.5rem;
+        letter-spacing: 5px;
+    }
+    
+    .wanted__name > h2 {
+        font-size: 1.5rem;
+        transform: translateY(2%) scaleY(1.5) scaleX(1.07);
+    }
+    
+    .wanted__bounty-amount > p {
+        font-size: 1.2rem;
+        transform: translateY(2%) scaleY(1.2) scaleX(1.2);
+        letter-spacing: 4px;
+    }
+    
+    .wanted__desc > p {
+        font-size: 0.7rem;
+        line-height: 1.55;
+    }
+    
+    .marine > h3 {
+        font-size: 0.85rem;
+        transform: scaleY(2.3) scaleX(1.12);
+    }
+    
+    .wanted__profile {
+        padding-inline: 18px;
+        grid-template-rows: 72% 28%;
+    }
+    
+    .menu-container {
+        padding: 25px 18px;
+        gap: 25px;
+        border-width: 18px;
+    }
+    
+    .menu-container h1 {
+        font-size: 3rem;
+        letter-spacing: 5px;
+    }
+
+    .menu-container h2 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    .wanted-poster {
+        width: 85vw;
+        min-width: 400px;
+        padding: 25px;
+        gap: 16px;
+        height: auto;
+        min-height: 90dvh;
+    }
+    
+    .wanted__title > h1 {
+        font-size: 4.5rem;
+        transform: translateY(4%) scaleY(1.4);
+        letter-spacing: 8px;
+    }
+    
+    .wanted__subtitle > p {
+        font-size: 1.7rem;
+        letter-spacing: 6px;
+    }
+    
+    .wanted__name > h2 {
+        font-size: 1.7rem;
+        transform: translateY(4%) scaleY(1.7) scaleX(1.08);
+    }
+    
+    .wanted__bounty-amount > p {
+        font-size: 1.35rem;
+        transform: translateY(4%) scaleY(1.35) scaleX(1.35);
+        letter-spacing: 5px;
+    }
+    
+    .wanted__desc > p {
+        font-size: 0.65rem;
+        line-height: 1.6;
+    }
+    
+    .marine > h3 {
+        font-size: 0.95rem;
+        transform: scaleY(2.6) scaleX(1.15);
+    }
+    
+    .wanted__profile {
+        padding-inline: 22px;
+    }
+    
+    .menu-container {
+        padding: 30px 22px;
+        gap: 30px;
+        border-width: 20px;
+    }
+    
+    .menu-container h1 {
+        font-size: 3.5rem;
+        letter-spacing: 6px;
+    }
+
+    .menu-container h2 {
+        font-size: 2rem;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1023px) {
+    body {
+        padding: 18px;
+    }
+
+    .wanted-poster {
+        width: 75vw;
+        min-width: 480px;
+        padding: 28px;
+        gap: 18px;
+        height: auto;
+        min-height: 85dvh;
+    }
+    
+    .wanted__title > h1 {
+        font-size: 5.5rem;
+        transform: translateY(6%) scaleY(1.45);
+        letter-spacing: 9px;
+    }
+    
+    .wanted__subtitle > p {
+        font-size: 1.85rem;
+        letter-spacing: 7px;
+    }
+    
+    .wanted__name > h2 {
+        font-size: 1.85rem;
+        transform: translateY(6%) scaleY(1.85) scaleX(1.1);
+    }
+    
+    .wanted__bounty-amount > p {
+        font-size: 1.45rem;
+        transform: translateY(6%) scaleY(1.45) scaleX(1.45);
+        letter-spacing: 5px;
+    }
+    
+    .wanted__desc > p {
+        font-size: 0.6rem;
+    }
+    
+    .marine > h3 {
+        font-size: 1rem;
+        transform: scaleY(2.8) scaleX(1.18);
+    }
+    
+    .wanted__profile {
+        padding-inline: 28px;
+    }
+    
+    .menu-container {
+        padding: 35px 25px;
+        gap: 35px;
+        border-width: 22px;
+    }
+    
+    .menu-container h1 {
+        font-size: 4rem;
+        letter-spacing: 7px;
+    }
+
+    .menu-container h2 {
+        font-size: 2.2rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .wanted-poster {
+        width: 38dvw;
+        min-width: 550px;
+        height: 92dvh;
+        padding: 38px;
+        gap: 18px;
+    }
+    
+    .wanted__title > h1 {
+        font-size: 9rem;
+        transform: translateY(8%) scaleY(1.65);
+        letter-spacing: 14px;
+    }
+    
+    .wanted__subtitle > p {
+        font-size: 2.4rem;
+        letter-spacing: 11px;
+    }
+    
+    .wanted__name > h2 {
+        font-size: 2.4rem;
+        transform: translateY(8%) scaleY(2.4) scaleX(1.12);
+    }
+    
+    .wanted__bounty-amount > p {
+        font-size: 1.7rem;
+        transform: translateY(8%) scaleY(1.7) scaleX(1.7);
+        letter-spacing: 7px;
+    }
+    
+    .wanted__desc > p {
+        font-size: 0.5rem;
+    }
+    
+    .marine > h3 {
+        font-size: 1.15rem;
+        transform: scaleY(3.5) scaleX(1.3);
+    }
+    
+    .menu-container {
+        padding: 45px 35px;
+        gap: 45px;
+        border-width: 25px;
+    }
+    
+    .menu-container h1 {
+        font-size: 5.5rem;
+        letter-spacing: 10px;
+    }
+
+    .menu-container h2 {
+        font-size: 2.8rem;
+        letter-spacing: 5px;
+    }
+    
+    .wanted__profile {
+        padding-inline: 40px;
+    }
+}
+
+@media (min-width: 1440px) {
+    .wanted-poster {
+        width: 35dvw;
+        min-width: 600px;
+    }
+
+    .menu-container {
+        max-width: 1600px;
+    }
+}
